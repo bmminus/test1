@@ -1,0 +1,428 @@
+/* 기본 스타일 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: #0f1419;
+    --bg-secondary: #1a1f2e;
+    --bg-card: #16212d;
+    --accent-primary: #6366f1;
+    --accent-secondary: #00d4ff;
+    --text-primary: #e0e8ff;
+    --text-secondary: #a8b2d1;
+    --border-color: rgba(99, 102, 241, 0.1);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
+    background-image:
+        linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, transparent 50%),
+        linear-gradient(225deg, rgba(0, 212, 255, 0.05) 0%, transparent 50%);
+    transition: background-color 0.3s ease;
+}
+
+/* 헤더 & 네비게이션 */
+.header {
+    background: linear-gradient(180deg, var(--bg-secondary) 0%, rgba(26, 31, 46, 0.8) 100%);
+    color: var(--text-primary);
+    padding: 1.2rem 0;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(99, 102, 241, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0.5px;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 3rem;
+}
+
+.nav-menu a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-weight: 500;
+    position: relative;
+    padding-bottom: 0.25rem;
+}
+
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+    transition: width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.nav-menu a:hover {
+    color: var(--text-primary);
+}
+
+.nav-menu a:hover::after {
+    width: 100%;
+}
+
+/* 메인 컨텐츠 */
+.main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+/* 프로필 섹션 */
+.profile-section {
+    background: linear-gradient(135deg, var(--bg-card) 0%, rgba(22, 33, 45, 0.8) 100%);
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(99, 102, 241, 0.1);
+    padding: 4rem;
+    margin-bottom: 4rem;
+    transition: all 0.3s ease;
+}
+
+.profile-section:hover {
+    border-color: rgba(99, 102, 241, 0.2);
+    box-shadow:
+        0 8px 40px rgba(99, 102, 241, 0.1),
+        inset 0 1px 0 rgba(99, 102, 241, 0.15);
+}
+
+.profile-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+}
+
+.profile-image {
+    text-align: center;
+    position: relative;
+}
+
+.profile-image::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    border-radius: 16px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+}
+
+.profile-image:hover::before {
+    opacity: 0.2;
+}
+
+.profile-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow:
+        0 8px 24px rgba(99, 102, 241, 0.2),
+        0 16px 48px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+.profile-image:hover img {
+    transform: translateY(-8px);
+    box-shadow:
+        0 12px 32px rgba(99, 102, 241, 0.3),
+        0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.profile-info h2 {
+    margin-top: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+    border-bottom: 2px solid;
+    border-image: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary)) 1;
+    padding-bottom: 0.75rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.character-name {
+    font-size: 2.8rem;
+    background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.character-role {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 2.5rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.character-description p {
+    color: var(--text-secondary);
+    line-height: 1.9;
+    text-align: justify;
+}
+
+.character-traits ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.character-traits li {
+    padding: 0.75rem 0 0.75rem 2rem;
+    position: relative;
+    color: var(--text-secondary);
+    transition: all 0.3s ease;
+}
+
+.character-traits li:hover {
+    color: var(--text-primary);
+    transform: translateX(4px);
+}
+
+.character-traits li:before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent-secondary);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.character-stats table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.character-stats tr {
+    border-bottom: 1px solid var(--border-color);
+    transition: background 0.3s ease;
+}
+
+.character-stats tr:hover {
+    background-color: rgba(99, 102, 241, 0.05);
+}
+
+.character-stats td {
+    padding: 1rem 0;
+}
+
+.character-stats td:first-child {
+    font-weight: 600;
+    color: var(--accent-primary);
+    width: 40%;
+}
+
+.character-stats td:last-child {
+    color: var(--text-secondary);
+}
+
+/* 갤러리 섹션 */
+.gallery-section {
+    background: linear-gradient(135deg, var(--bg-card) 0%, rgba(22, 33, 45, 0.8) 100%);
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(99, 102, 241, 0.1);
+    padding: 4rem;
+    transition: all 0.3s ease;
+}
+
+.gallery-section:hover {
+    border-color: rgba(99, 102, 241, 0.2);
+}
+
+.gallery-container h2 {
+    font-size: 2.2rem;
+    background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 3rem;
+    text-align: center;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(5px);
+    box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(99, 102, 241, 0.1);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+}
+
+.gallery-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 1;
+    mix-blend-mode: overlay;
+}
+
+.gallery-item:hover {
+    transform: translateY(-12px);
+    border-color: rgba(99, 102, 241, 0.4);
+    box-shadow:
+        0 16px 40px rgba(99, 102, 241, 0.2),
+        0 24px 60px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(99, 102, 241, 0.15);
+}
+
+.gallery-item:hover::before {
+    opacity: 0.15;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    filter: brightness(0.9) saturate(1.1);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+    filter: brightness(1) saturate(1.2);
+}
+
+/* 푸터 */
+.footer {
+    background: linear-gradient(180deg, var(--bg-secondary) 0%, rgba(26, 31, 46, 0.8) 100%);
+    color: var(--text-secondary);
+    text-align: center;
+    padding: 2.5rem;
+    margin-top: 5rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+    transition: all 0.3s ease;
+}
+
+.footer:hover {
+    color: var(--text-primary);
+    border-top-color: rgba(99, 102, 241, 0.2);
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .nav-menu {
+        gap: 1rem;
+    }
+
+    .profile-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .character-name {
+        font-size: 2rem;
+    }
+
+    .profile-section,
+    .gallery-section {
+        padding: 2rem 1rem;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+    }
+
+    .gallery-item img {
+        height: 150px;
+    }
+
+    .main {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 1.3rem;
+    }
+
+    .character-name {
+        font-size: 1.5rem;
+    }
+
+    .character-role {
+        font-size: 1rem;
+    }
+
+    .character-traits li:before {
+        left: -0.5rem;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    }
+
+    .gallery-item img {
+        height: 120px;
+    }
+}
