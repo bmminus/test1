@@ -1,0 +1,18 @@
+{
+  "name": "report-harness",
+  "version": "0.1.0",
+  "description": "ChatGPT가 작업을 분배하고 Claude Code 워커가 내부 업무 보고서를 작성합니다.",
+  "author": {
+    "name": "bmminus"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "멀티에이전트 업무 보고서",
+    "shortDescription": "ChatGPT 작업 분배와 Claude Code 병렬 분석·보고서 작성",
+    "longDescription": "제공한 업무 자료를 Claude Code 워커가 병렬 분석하고 초안과 검토 결과를 생성합니다. ChatGPT가 원자료와 대조하여 최종 보고서를 전달합니다. 로컬 Node.js 24 이상과 Claude Code 로그인이 필요합니다.",
+    "developerName": "bmminus",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": "제공한 자료를 Claude Code 워커로 분석하고 내부 업무 보고서를 작성해줘."
+  }
+}

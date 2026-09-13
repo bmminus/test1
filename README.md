@@ -4,6 +4,14 @@ ChatGPT가 작업을 계획하고 결과를 검토하며, Claude Code 프로세�
 
 현재 진입점은 로컬 명령 실행이 가능한 Codex 대화입니다. 일반 ChatGPT 웹 대화와의 자동 연결은 구현하지 않았습니다. 웹 ChatGPT에서 직접 실행하려면 별도의 인증된 연결 계층이 필요합니다. OpenAI API 호출이나 API 키는 이 버전에 필요하지 않습니다.
 
+## Codex 플러그인
+
+`.codex-plugin/plugin.json`과 `skills/internal-report/SKILL.md`를 포함합니다. 플러그인 이름은 `report-harness`, 표시 이름은 `멀티에이전트 업무 보고서`입니다. 개인 마켓플레이스에 등록 후 설치하고 새 대화에서 “멀티에이전트 업무 보고서 플러그인으로 이 자료를 분석해 보고서를 작성해줘”라고 요청합니다.
+
+스킬은 설치 위치를 기준으로 실행기를 찾고 사용자의 작업 폴더에 결과를 저장합니다. 플러그인 자체에는 사용자 자료와 계정 인증을 포함하지 않습니다. 다른 PC에서는 패키지를 등록·설치하고 Node.js 24 이상과 Claude Code 로그인을 준비해야 합니다.
+
+Windows에서는 패키지 폴더의 `install.ps1`을 일반 PowerShell에서 실행하면 개인 마켓플레이스 등록과 설치를 진행합니다. 등록 도구에는 Python이 필요하며 Codex에 번들된 Python을 우선 사용합니다. `./install.ps1 -ValidateOnly`는 설정 변경 없이 설치 사전 검사만 수행합니다. 동명 플러그인이 이미 있으면 덮어쓰지 않고 중단합니다.
+
 ## 다른 PC에서 시작
 
 1. Codex 설치와 로그인, Node.js 24 이상, Claude Code 설치와 로그인을 완료합니다.
